@@ -32,4 +32,11 @@ describe("Infra Security Auditor", () => {
     const csv = toCsv([{ ruleId: "WEAK_TLS_VERSION", severity: "high", resource: "tls.minVersion", message: "Legacy TLS", remediation: "Use TLSv1.2+" }]);
     expect(csv).toContain("WEAK_TLS_VERSION");
   });
+
+  it("handles minimal config and throws on invalid input", () => {
+    const minimal = auditInfraConfig({});
+    expect(minimal.targetName).toBe("unnamed-target");
+    expect(minimal.compliant).toBe(true);
+    expect(() => auditInfraConfig(null)).toThrow("Infra config must be an object");
+  });
 });
