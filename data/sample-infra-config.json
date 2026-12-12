@@ -1,0 +1,27 @@
+{
+  "targetName": "core-banking-dmz-node-01",
+  "inboundPorts": [
+    22,
+    80,
+    443,
+    3389,
+    5432
+  ],
+  "ssh": {
+    "permitRootLogin": true,
+    "passwordAuthentication": true
+  },
+  "tls": {
+    "minVersion": "TLSv1.1"
+  },
+  "containers": [
+    {
+      "name": "api-gateway",
+      "privileged": false
+    },
+    {
+      "name": "legacy-worker",
+      "privileged": true
+    }
+  ]
+}
