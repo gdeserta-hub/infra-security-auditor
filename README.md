@@ -8,8 +8,9 @@ Baseline infrastructure and service configuration security auditor with risk fin
 - **WEAK_TLS_VERSION:** Flags legacy TLS versions prior to TLSv1.2.
 - **PRIVILEGED_CONTAINER:** Flags containers running in privileged mode.
 
-## Run Tests & CLI
+## CLI Usage & Report Export
 ```bash
 npm test
 npm run audit
+node src/cli.js --input=data/sample-infra-config.json --format=csv --out=/tmp/infra-findings.csv
 ```
